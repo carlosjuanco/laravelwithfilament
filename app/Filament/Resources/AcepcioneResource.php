@@ -19,6 +19,13 @@ class AcepcioneResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    // Establecer el título de página y el título en el menú
+    protected static ?string $pluralModelLabel = 'Acepciones';
+
+    // Establecer el título del botón agregar, el título de mi modal registrar, editar
+    // y finalmente el título del modal ver
+    protected static ?string $modelLabel = 'acepción';
+
     public static function form(Form $form): Form
     {
         return $form
@@ -29,8 +36,9 @@ class AcepcioneResource extends Resource
                 Forms\Components\TextInput::make('definicion')
                     ->required()
                     ->maxLength(630),
-                Forms\Components\TextInput::make('concepto_vinculado')
-                    ->numeric(),
+                Forms\Components\Select::make('concepto_vinculado')
+                    ->label('Concepto vinculado')
+                    ->options(fn() => Acepcione::query()->pluck('concepto', 'id'))
             ]);
     }
 
@@ -42,21 +50,10 @@ class AcepcioneResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('definicion')
                     ->searchable(),
-                Tables\Columns\TextColumn::make('concepto_vinculado')
+                Tables\Columns\TextColumn::make('conceptoVinculado.concepto')
                     ->numeric()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('deleted_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->searchable(['conceptoVinculado.concepto'])
             ])
             ->filters([
                 Tables\Filters\TrashedFilter::make(),

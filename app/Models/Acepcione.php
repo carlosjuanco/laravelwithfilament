@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Acepcione extends Model
 {
@@ -15,4 +16,11 @@ class Acepcione extends Model
         'definicion',
         'concepto_vinculado',
     ];
+
+    public function conceptoVinculado (): BelongsTo
+    {
+        return $this->belongsTo(Acepcione::class,'concepto_vinculado');
+    }
+
+
 }
