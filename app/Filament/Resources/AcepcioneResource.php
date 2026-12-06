@@ -34,6 +34,7 @@ class AcepcioneResource extends Resource
                     ->required()
                     ->maxLength(75),
                 Forms\Components\TextInput::make('definicion')
+                    ->label('Definición')
                     ->required()
                     ->maxLength(630),
                 Forms\Components\Select::make('concepto_vinculado')
@@ -49,6 +50,7 @@ class AcepcioneResource extends Resource
                 Tables\Columns\TextColumn::make('concepto')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('definicion')
+                    ->label('Definición')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('conceptoVinculado.concepto')
                     ->numeric()
