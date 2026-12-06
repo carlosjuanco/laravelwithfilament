@@ -13,15 +13,7 @@ class AcepcionePolicy
      */
     public function viewAny(User $user): bool
     {
-        //
-    }
-
-    /**
-     * Determine whether the user can view the model.
-     */
-    public function view(User $user, Acepcione $acepcione): bool
-    {
-        //
+        return $user->role->name == "Contadora";
     }
 
     /**
@@ -29,7 +21,7 @@ class AcepcionePolicy
      */
     public function create(User $user): bool
     {
-        //
+        return $user->role->name == "Contadora";
     }
 
     /**
@@ -37,7 +29,7 @@ class AcepcionePolicy
      */
     public function update(User $user, Acepcione $acepcione): bool
     {
-        //
+        return $user->role->name == "Contadora";
     }
 
     /**
@@ -45,7 +37,7 @@ class AcepcionePolicy
      */
     public function delete(User $user, Acepcione $acepcione): bool
     {
-        //
+        return $user->role->name == "Contadora";
     }
 
     /**
@@ -53,14 +45,6 @@ class AcepcionePolicy
      */
     public function restore(User $user, Acepcione $acepcione): bool
     {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Acepcione $acepcione): bool
-    {
-        //
+        return $user->role->name == "Contadora";
     }
 }
