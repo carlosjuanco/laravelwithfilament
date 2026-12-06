@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('acepciones', function (Blueprint $table) {
             $table->id();
+            $table->string('concepto', 75);
+            $table->string('definicion', 630);
+            $table->foreignId('concepto_vinculado')
+                ->nullable()
+                ->constrained('acepciones')
+                ->nullOnDelete();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
